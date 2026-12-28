@@ -25,12 +25,14 @@ export const Default = {
 
 export const onClickNotAFunction = {
     args: {
+        toggle: mockProps.toggle,
         onClick: { ...mockProps, onClick: {} }.onClick
     }
 }
 
 export const onClickMissing = {
     args: {
+        toggle: mockProps.toggle,
         onClick: { ...mockProps, onClick: undefined }.onClick
     }
 }

@@ -1,12 +1,12 @@
 export default function TodoItemToggleButton({ toggle, onClick }){
 
-    if(!toggle){
+    if(toggle === undefined){
         console.error("TodoItemToggleButton.jsx: toggle prop missing")
         return;
     }
 
     if(typeof toggle !== 'boolean'){
-        console.error("TodoItemToggleButton.jsx: toogle prop is not a boolean");
+        console.error("TodoItemToggleButton.jsx: toggle prop is not a boolean");
         return;
     }
 

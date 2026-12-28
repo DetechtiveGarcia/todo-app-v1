@@ -19,7 +19,7 @@ export const Default = {
             setToggle(prev => !prev)
         }
 
-        return <TodoItemToggleButton onClick={handleToggle} />
+        return <TodoItemToggleButton toggle={toggle} onClick={handleToggle} />
     }
 }
 
@@ -36,3 +36,4 @@ export const onClickMissing = {
         onClick: { ...mockProps, onClick: undefined }.onClick
     }
 }
+

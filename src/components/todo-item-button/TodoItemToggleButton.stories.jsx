@@ -21,28 +21,28 @@ export const Default = {
   },
 };
 
-export const onClickNotAFunction = {
+export const OnClickNotAFunction = {
   args: {
     toggle: mockProps.toggle,
     onClick: { ...mockProps, onClick: {} }.onClick,
   },
 };
 
-export const onClickMissing = {
+export const OnClickMissing = {
   args: {
     toggle: mockProps.toggle,
     onClick: undefined,
   },
 };
 
-export const toggleNotABoolean = {
+export const ToggleNotABoolean = {
   args: {
     toggle: { ...mockProps, toggle: "" }.toggle,
     onClick: mockProps.onClick,
   },
 };
 
-export const toggleMissing = {
+export const ToggleMissing = {
   args: {
     toggle: undefined,
     onClick: mockProps.onClick,

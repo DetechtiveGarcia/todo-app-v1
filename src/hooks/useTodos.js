@@ -1,18 +1,24 @@
 import { useEffect, useState } from "react";
 
 export function useTodos() {
-  const [todo, setTodo] = useState("");
-  const [todoList, setTodoList] = useState([]);
+  const [todo, setTodo] = useState({
+    name: "",
+    items: [],
+    hasItems() {
+      return this.items.length > 0
+    }
+  });
+  const [todos, setTodos] = useState([]);
 
   function saveTodo() {
-    setTodoList((prev) => [...prev, todo]);
+    setTodos((prev) => [...prev, todo]);
   }
 
   useEffect(() => {
     // console.log(todo);
   }, [todo]);
 
-  return { setTodo, todoList, saveTodo };
+  return { setTodo, todos, saveTodo };
 }
 
 // export function useTodos() {

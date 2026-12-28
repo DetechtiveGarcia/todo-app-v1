@@ -1,19 +1,19 @@
 import { useTodos } from "@/hooks/useTodos";
 import PageTitle from "@/components/typography/page-title";
-import TodoForm from "@/components/form";
-import TodoList from "@/components/list";
+import { TodoForm } from "@/components/form";
+import { TodoList } from "@/components/list";
 import "./App.css";
 
 function App() {
-  const { setTodo, todoList, saveTodo } = useTodos();
-  console.log(todoList);
+  const { setTodo, todos, saveTodo } = useTodos();
+
 
   return (
     <>
       <PageTitle>Todo app</PageTitle>
-      <TodoForm {...{ setTodo, saveTodo }} />
+      <TodoForm onChange={(e) => setTodo(prev => ({ ...prev, name: e.target.value }))} action={saveTodo} />
       <section>
-        <TodoList mainTodoList={todoList} />
+        <TodoList todos={todos} />
       </section>
     </>
   );

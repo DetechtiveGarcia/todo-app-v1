@@ -1,7 +1,8 @@
 import { useState } from "react";
-import TodoList from "@/components/list";
-import TodoForm from "@/components/form";
+import { TodoItemToggleButton } from "@/components/todo-item-button";
+import { ToggleViews } from "@/components/todo-item-toggle-view";
 import { useTodos } from "@/hooks/useTodos";
+import { TodoList } from "@/components/list";
 
 /* 
       28-12/2026
@@ -30,32 +31,39 @@ Jag frågade perplexity vad skillnaden mellan Composition och Container är och 
 Hmm, ska börjar med att gruppera saker. Vad är ett jobb? 
 
 - Jag skulle nog säga att hasSubTodos togglen är ett jobb. 
+OBS!! Den har jag nu brytit upp 
+
+
+-----------------------------------------------
+
+komponent beskrivning 2: 
+
+- Visar en todo
+- Hanterar HUR toggle state:et uppdateras och deligerar barnet NÄR den ska uppdateras.  
+- Hanterar vyn av vad en todo item ska ytterligare visa baserad på  
 
 */
 
 export default function TodoItem({ todo }) {
   const { setTodo, todoList, saveTodo } = useTodos();
-  const [hasSubTodos, setHasSubTodos] = useState(false);
+  const [toggle, setToggle] = useState(false);
+
+  const hasChildren = todo.hasItems();
+
+  console.log(hasChildren);
+  
+
+  function handleToggle() {
+    setToggle((prev) => !prev);
+  }
 
   return (
     <>
-      {todo}
-      <button
-        onClick={() => {
-          setHasSubTodos((prev) => !prev);
-        }}
-      >
-        add sub-todos
-      </button>
-      {hasSubTodos &&
-        (todoList.length > 0 ? (
-          <>
-            <TodoList subTodoList={todoList} />
-            <TodoForm {...{ setTodo, saveTodo }} />
-          </>
-        ) : (
-          <TodoForm {...{ setTodo, saveTodo }} />
-        ))}
+      {todo.name}
+
+      <TodoItemToggleButton toggle={toggle} onClick={handleToggle} />
+      {/* <ToggleViews toggle={toggle} todoList={todoList} saveTodo={saveTodo} setTodo={setTodo} /> */}
+      {hasChildren && <TodoList todos={todo.items} />}
     </>
   );
 }

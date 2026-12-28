@@ -1,14 +1,28 @@
-//varför omrenderas App.jsx när jag slår in bokstäver i inputen? 
+//varför omrenderas App.jsx när jag slår in bokstäver i inputen?
 
-export default function TodoForm({ setTodo, saveTodo }){
+export default function TodoForm({ onChange, action }) {
+  if (onChange === undefined || typeof onChange !== "function") {
+    console.error("TodoForm.jsx: onChange missing or not a function");
+    return null;
+  }
 
-    return(
-        <>
-            <form action={saveTodo}>
-                <label htmlFor="todo">Task: </label>
-                <input id="todo" name="todo" type="text" onChange={(e) => setTodo(e.target.value)}/>
-                <button type="submit">Save</button>
-            </form>
-        </>
-    );
+  if (action === undefined || typeof action !== "function") {
+    console.error("TodoForm.jsx: action prop missing or not a function");
+    return null;
+  }
+
+  return (
+    <>
+      <form action={action}>
+        <label htmlFor="todo">Task: </label>
+        <input
+          id="todo"
+          name="todo"
+          type="text"
+          onChange={onChange}
+        />
+        <button type="submit">Save</button>
+      </form>
+    </>
+  );
 }

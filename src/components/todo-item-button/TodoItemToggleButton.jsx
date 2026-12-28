@@ -1,4 +1,4 @@
-export default function TodoItemToggleButton({ onClick }){
+export default function TodoItemToggleButton({ toggle, onClick }){
 
     if(onClick === undefined){
         console.error("TodoItemToggleButton.jsx: onClick function missing");

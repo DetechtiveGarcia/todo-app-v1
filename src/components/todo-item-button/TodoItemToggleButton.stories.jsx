@@ -1,0 +1,36 @@
+import { useState } from 'react'
+import { TodoItemToggleButton } from '.'
+
+const mockProps = { toggle: false, onClick: () => {} }
+
+export default {
+    title: 'Components/Todo Item Toggle Button',
+    component: TodoItemToggleButton,
+    parameters: { layout: 'centered' }
+}
+
+
+export const Default = {
+    render: () => {
+
+        const [toggle, setToggle] = useState(false);
+
+        function handleToggle(){
+            setToggle(prev => !prev)
+        }
+
+        return <TodoItemToggleButton onClick={handleToggle} />
+    }
+}
+
+export const onClickNotAFunction = {
+    args: {
+        onClick: { ...mockProps, onClick: {} }.onClick
+    }
+}
+
+export const onClickMissing = {
+    args: {
+        onClick: { ...mockProps, onClick: undefined }.onClick
+    }
+}

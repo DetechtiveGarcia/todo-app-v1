@@ -1,10 +1,10 @@
 import { useState } from "react";
-import TodoList from "../list";
-import TodoForm from "../form";
-import { useTodo } from "../../hooks/useTodo";
+import TodoList from "@/components/list";
+import TodoForm from "@/components/form";
+import { useTodos } from "@/hooks/useTodos";
 
 export default function TodoItem({ todo }) {
-  const { setTodo, todoList, saveTodo } = useTodo();
+  const { setTodo, todoList, saveTodo } = useTodos();
   const [hasSubTodos, setHasSubTodos] = useState(false);
 
 

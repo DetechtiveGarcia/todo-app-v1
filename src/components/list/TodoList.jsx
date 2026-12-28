@@ -1,4 +1,4 @@
-import TodoItem from "../todo-item";
+import { TodoItem } from "@/components/todo-item";
 
 export default function TodoList({ mainTodoList, subTodoList }) {
 

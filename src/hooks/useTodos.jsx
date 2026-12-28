@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export function useTodo() {
+export function useTodos() {
   const [todo, setTodo] = useState("");
   const [todoList, setTodoList] = useState([]);
 
@@ -15,7 +15,7 @@ export function useTodo() {
   return { setTodo, todoList, saveTodo };
 }
 
-// export function useTodo() {
+// export function useTodos() {
 //   const [todo, setTodo] = useState("");
 //   const [todoList, setTodoList] = useState([]);
 //   const [isSent, setIsSent] = useState(false)

@@ -59,7 +59,7 @@ export default function TodoList({ todos }){
   }
 
 
-  console.log(todos);
+  // console.log(todos);
   
 
   return (

@@ -14,9 +14,9 @@ export function useTodos() {
     setTodos((prev) => [...prev, todo]);
   }
 
-  useEffect(() => {
-    // console.log(todo);
-  }, [todo]);
+  // useEffect(() => {
+  //   console.log(todo);
+  // }, [todo]);
 
   return { setTodo, todos, saveTodo };
 }

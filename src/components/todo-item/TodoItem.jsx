@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { TodoItemToggleButton } from "@/components/todo-item-button";
+import { TodoForm } from "@/components/form";
 import { ToggleViews } from "@/components/todo-item-toggle-view";
 import { useTodos } from "@/hooks/useTodos";
 import { TodoList } from "@/components/list";
@@ -45,24 +46,32 @@ komponent beskrivning 2:
 */
 
 export default function TodoItem({ todo }) {
-  const { setTodo, todoList, saveTodo } = useTodos();
+  const { setTodo, todos, saveTodo } = useTodos();
   const [toggle, setToggle] = useState(false);
 
   const hasChildren = todo.hasItems();
-
-  console.log(hasChildren);
+  // console.log(todo.callParent());
+  
   
 
   function handleToggle() {
     setToggle((prev) => !prev);
+    console.log(todo);
+  }
+
+  function handleSaveTodo(){
+    saveTodo();
+    handleToggle()
   }
 
   return (
     <>
+    <div onClick={() => handleToggle()}>
       {todo.name}
-
-      <TodoItemToggleButton toggle={toggle} onClick={handleToggle} />
-      {/* <ToggleViews toggle={toggle} todoList={todoList} saveTodo={saveTodo} setTodo={setTodo} /> */}
+    </div>
+      {/* <TodoItemToggleButton toggle={toggle} onClick={handleToggle} /> */}
+      {/* <ToggleViews toggle={toggle} saveTodo={handleSaveTodo} setTodo={setTodo} />  */}
+      {toggle && <TodoForm onChange={(e) => setTodo(prev => ({ ...prev, name: e.target.value }))} action={handleSaveTodo} />}
       {hasChildren && <TodoList todos={todo.items} />}
     </>
   );

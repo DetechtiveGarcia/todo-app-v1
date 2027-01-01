@@ -50,138 +50,27 @@ const mockProps = {
   ],
 };
 
-function lookDeeper(list, todoName, accumulatorArray) {
-  // console.log(list.map(l => l.name));
+function findPath(todos, name, familyTree = []) {
 
-  if (list.some((todo) => todo.name === todoName)) {
-    accumulatorArray = [...accumulatorArray, list.find(l => l).name];
-    console.log(accumulatorArray);
-    return accumulatorArray;
-  }
-
-  for (const todo of list) {
-    console.log(todo.name);
-
-    if (todo.name === todoName) {
-      accumulatorArray = [...accumulatorArray, todo.name];
-
-      // console.log(todo.name === todoName);
-      break;
+  for (const todo of todos) {
+    console.log('Nedåt:' + todo.name)
+    if (todo.name === name) {
+      return [...familyTree, todo.name];
     }
 
-    accumulatorArray = [...accumulatorArray, todo.name];
-    for (const t of todo.items) {
-      // console.log(accumulatorArray);
-      if (t.name === todoName) {
-        accumulatorArray = [...accumulatorArray, t.name];
-        break;
-      }
-      accumulatorArray = [...accumulatorArray, t.name];
-      accumulatorArray = lookDeeper(t.items, todoName, accumulatorArray);
-      console.log(accumulatorArray);
+    const result = findPath(todo.items, name, [...familyTree, todo.name])
+    if (result) {
+      console.log('Uppåt (true): ' + todo.name)
+      return result
     }
-    console.log(accumulatorArray);
-    return accumulatorArray;
+    console.log('Uppåt (false): ' + todo.name)
   }
-  console.log(accumulatorArray);
-  return accumulatorArray;
+  return null;
 }
 
-let accArray = [];
 
-console.log(lookDeeper(mockProps.todos, "Rengör spegeln", accArray));
+console.log(findPath(mockProps.todos, 'Släng folien från lådorna'));
 
-function searchDeeperUntilFind(todos, myName, outputArray) {
-  if (myNameExistInCurrentTodoList(todos, myName)) {
-    const item = todos.find((todo) => todo.name === myName);
-    addToFamilyTree(item, outputArray);
-  } else {
-    todos.forEach((todo) => {
-      for (let index = 0; index < todo.items.length; index++) {
-        const parent = todo.name;
-        const element = { todo: parent, items: todo.items };
-
-        let existOrNot;
-
-        if (!!itemAlreadyExist(parent, outputArray)) {
-          existOrNot = "hittas i listan";
-        } else {
-          existOrNot = "hittas INTE i listan ännu";
-        }
-
-        addToFamilyTree(element, outputArray);
-
-        const logMessage = `Förälder *${todo.name}* ${existOrNot} under '${todo.items[index].name}'s iteration`;
-        // console.log(logMessage);
-      }
-    });
-  }
-
-  console.log(outputArray);
-  //return outputArray;
-}
-
-let familyTree = [];
-
-// searchDeeperUntilFind(mockProps.todos, "Rengör airfryern", familyTree);
-
-function myNameExistInCurrentTodoList(list, myName) {
-  return list.some((element) => element.name === myName);
-}
-
-function useState(obj) {
-  let initialState = obj;
-
-  const isFunction = (value) => typeof value === "function";
-
-  const reducer = (fn) => {
-    let newState;
-    if (isFunction(fn)) {
-      newState = fn(initialState);
-    } else {
-      newState = fn;
-    }
-    Object.assign(initialState, newState);
-  };
-  return [initialState, reducer];
-}
-
-function addToFamilyTree(item, outputArray) {
-  const [state, handler] = useState(outputArray);
-
-  handler((prev) => [...prev, item]);
-
-  return state;
-}
-
-//Här borde jag ha console.log:at item och obj.todo för jag råkade jämföra undefined med undefined
-//undefined === undefined
-function itemAlreadyExist(item, outputArray) {
-  return outputArray.some((obj) => {
-    return obj.todo === item;
-  });
-}
-
-function log(label, value) {
-  console.log(`${label}: `, value);
-}
-
-// let parentTree = []
-
-// function flattened(list, outputArray){
-
-//   list.forEach(element => {
-//     if(element.hasItems()){
-//       flattened(element.items, outputArray)
-//     } else{
-//       [...outputArray, element]
-//     }
-//   })
-
-//   console.log(outputArray);
-// }
-
-// flattened(mockProps.todos, parentTree)
 
 export default {
   title: "Components/Todo List",

@@ -68,8 +68,7 @@ function findPath(todos, name, familyTree = []) {
   return null;
 }
 
-
-console.log(findPath(mockProps.todos, 'Släng folien från lådorna'));
+console.log(findPath(mockProps.todos, "Släng folien från lådorna" ));
 
 
 export default {

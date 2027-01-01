@@ -11,7 +11,6 @@ const mockProps = {
           hasItems() {
             return this.items.length > 0;
           },
-
         },
         {
           name: "Rengör airfryern",
@@ -22,19 +21,16 @@ const mockProps = {
               hasItems() {
                 return this.items.length > 0;
               },
-
             },
           ],
           hasItems() {
             return this.items.length > 0;
           },
-
         },
       ],
       hasItems() {
         return this.items.length > 0;
       },
-
     },
     {
       name: "Städa badrummet",
@@ -45,55 +41,55 @@ const mockProps = {
           hasItems() {
             return this.items.length > 0;
           },
-
         },
       ],
       hasItems() {
         return this.items.length > 0;
       },
-
     },
   ],
 };
 
-let parentAccumulator = []
+function lookDeeper(list, todoName, accumulatorArray) {
+  // console.log(list.map(l => l.name));
 
-
-function lookDeeper(list, todoName) {
-
-  
-  for (const todo of list) {
-    // console.log(Object.entries(todo));
-    // for (const [key, value] of Object.entries(todo)){
-    //   console.log(`${key}: ${value}`);
-      
-    // }
-    parentAccumulator.push(todo.name)
-    // console.log(todo.name);
-    
-    if (todo.name === todoName) {
-      // console.log(todo.name);
-      break;
-    } else {
-      lookDeeper(todo.items, todoName);
-    }
-    console.log(parentAccumulator);
-    
+  if (list.some((todo) => todo.name === todoName)) {
+    accumulatorArray = [...accumulatorArray, list.find(l => l).name];
+    console.log(accumulatorArray);
+    return accumulatorArray;
   }
 
-  // for (const property in list) {
-  //   console.log(list[property]);
+  for (const todo of list) {
+    console.log(todo.name);
 
-  //   if (list[property].name === todoName) {
-  //     console.log(list[property].name);
-  //     break;
-  //   } else {
-  //     console.log(list[property].name);
-  //   }
-  // }
+    if (todo.name === todoName) {
+      accumulatorArray = [...accumulatorArray, todo.name];
+
+      // console.log(todo.name === todoName);
+      break;
+    }
+
+    accumulatorArray = [...accumulatorArray, todo.name];
+    for (const t of todo.items) {
+      // console.log(accumulatorArray);
+      if (t.name === todoName) {
+        accumulatorArray = [...accumulatorArray, t.name];
+        break;
+      }
+      accumulatorArray = [...accumulatorArray, t.name];
+      accumulatorArray = lookDeeper(t.items, todoName, accumulatorArray);
+      console.log(accumulatorArray);
+    }
+    console.log(accumulatorArray);
+    return accumulatorArray;
+  }
+  console.log(accumulatorArray);
+  return accumulatorArray;
 }
 
-lookDeeper(mockProps.todos, "Släng folien från lådorna");
+let accArray = [];
+
+console.log(lookDeeper(mockProps.todos, "Rengör spegeln", accArray));
 
 function searchDeeperUntilFind(todos, myName, outputArray) {
   if (myNameExistInCurrentTodoList(todos, myName)) {
